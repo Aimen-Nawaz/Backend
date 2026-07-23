@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get User by Id
+description: ""
+url: http://localhost:8000/users/:id
+method: GET
+pathVariables:
+  id: e6926910-44e5-429c-8a5e-e8b8816f7b1c
+order: 4000

@@ -1,0 +1,7 @@
+$kind: http-request
+name: Delete User
+url: http://localhost:8000/users/:id
+method: DELETE
+pathVariables:
+  id: 8519cbf4-00a6-43c4-84e0-ceb6c17cc737
+order: 1852974486785483

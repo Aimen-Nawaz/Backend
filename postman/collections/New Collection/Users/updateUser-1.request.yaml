@@ -1,0 +1,19 @@
+$kind: http-request
+name: updateUser
+description: ""
+url: http://localhost:8000/users/:id
+method: PUT
+pathVariables:
+  id: e6926910-44e5-429c-8a5e-e8b8816f7b1c
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Laiba ab\",\r
+
+    \    \"email\": \"Laiba@gmail.com\",\r
+
+    \    \"password\": \"12345678\"\r
+
+    }"
+order: 3102

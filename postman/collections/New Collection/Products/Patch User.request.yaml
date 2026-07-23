@@ -1,0 +1,47 @@
+$kind: http-request
+name: Patch User
+description: ""
+url: http://localhost:8000/products/:id
+method: PATCH
+pathVariables:
+  id: 139e2627-1ec5-42cd-b590-4ba55d327898
+body:
+  type: json
+  content: " {\r
+
+    \        \"name\": \"Black Forest Cake\",\r
+
+    \        \"price\": \"450.00\",\r
+
+    \        \"excerpt\": \"Classic Chocolate fug cake with nutela stuffing.\",\r
+
+    \        \"description\": \"A premium Black Forest cake with soft Chocolate fug sponge layers and rich nutela stuffing..\",\r
+
+    \        \"rating\": 5,\r
+
+    \        \"category\": \"Cake\",\r
+
+    \        \"flavours\": [\r
+
+    \            \"Classic nutela\",\r
+
+    \            \"Chocolate cream\",\r
+
+    \            \"fountain\"\r
+
+    \        ],\r
+
+    \        \"sizes\": [\r
+
+    \            \"0.5 lb\",\r
+
+    \            \"1 lb\",\r
+
+    \            \"2 lb\",\r
+
+    \            \"3 lb\"\r
+
+    \        ]\r
+
+    \        }"
+order: 6000

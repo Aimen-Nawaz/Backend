@@ -1,0 +1,48 @@
+$kind: http-request
+name: Update PRODUCTS
+description: ""
+url: http://localhost:8000/products/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Red Velvet Cake\",\r
+
+    \  \"price\": 45,\r
+
+    \  \"image\": \"/images/cakes/redvel.jpg\",\r
+
+    \  \"excerpt\": \"Classic red velvet cake with cream cheese frosting.\",\r
+
+    \  \"description\": \"A premium red velvet cake with soft red sponge layers
+    and rich cream cheese frosting.\",\r
+
+    \  \"rating\": 5,\r
+
+    \  \"category\": \"Premium Cake\",\r
+
+    \  \"flavours\": [\r
+
+    \    \"Classic Red Velvet\",\r
+
+    \    \"Chocolate Red Velvet\",\r
+
+    \    \"Berry Red Velvet\"\r
+
+    \  ],\r
+
+    \  \"sizes\": [\r
+
+    \    \"0.5 KG\",\r
+
+    \    \"1 KG\",\r
+
+    \    \"2 KG\",\r
+
+    \    \"3 KG\"\r
+
+    \  ]\r
+
+    }"
+order: 3123

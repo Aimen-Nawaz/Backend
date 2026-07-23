@@ -1,0 +1,13 @@
+$kind: http-request
+name: patch User
+description: ""
+url: http://localhost:8000/users/:id
+method: PATCH
+pathVariables:
+  - key: id
+    value: c03e7a91-9866-428f-983a-ed81068aa3f4
+    description: ""
+body:
+  type: json
+  content: "{\r\n  \"name\": \"Sania khan\"\r\n}"
+order: 6000

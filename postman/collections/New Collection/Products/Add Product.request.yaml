@@ -1,0 +1,54 @@
+$kind: http-request
+name: Add Product
+url: " http://localhost:8000/products"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: " Black Forest Cake"
+      description: ""
+      disabled: false
+    - type: text
+      key: price
+      value: " 45"
+      description: ""
+      disabled: false
+    - type: text
+      key: excerpt
+      value: " Classic Chocolate fug cake with nutela stuffing."
+      description: ""
+      disabled: false
+    - type: text
+      key: description
+      value: " A premium Black Forest cake with soft Chocolate fug sponge layers and rich nutela stuffing..."
+      description: ""
+      disabled: false
+    - type: text
+      key: rating
+      value: " 5"
+      description: ""
+      disabled: false
+    - type: text
+      key: category
+      value: " Cake"
+      description: ""
+      disabled: false
+    - type: text
+      key: flavours
+      value: " Classic nutela,Chocolate cream,fountain"
+      description: ""
+      disabled: false
+    - type: text
+      key: sizes
+      value: " 0.5 lb,1 lb,2 lb,3 lb"
+      description: ""
+      disabled: false
+    - type: file
+      key: image
+      src:
+        - /C:/Users/hp/Desktop/React/my-next-app/public/images/cakes/blueberr.jpg
+      description: ""
+      disabled: false
+order: 300

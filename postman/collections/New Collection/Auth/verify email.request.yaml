@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8000/auth/verify-email
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\":\"mjaffer720@gmail.com\"\r
+
+    }"
+order: 4010771159195920

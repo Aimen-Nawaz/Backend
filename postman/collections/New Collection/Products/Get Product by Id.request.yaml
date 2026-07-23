@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:8000/products/:id
+method: GET
+pathVariables:
+  id: 139e2627-1ec5-42cd-b590-4ba55d327898
+order: 1224

@@ -1,0 +1,10 @@
+$kind: http-request
+name: Delete products
+description: ""
+url: http://localhost:8000/products/:id
+method: DELETE
+pathVariables:
+  - key: id
+    value: c5ff0b32-775d-4210-a0ed-e3c7a787e6b7
+    description: ""
+order: 80592876082948
