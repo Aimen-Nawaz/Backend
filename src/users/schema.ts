@@ -6,7 +6,7 @@ export interface User {
     password: string
 }
 export interface QueryParam {
-    orderby?: "ASC" | "DESC";
+    orderby?: 'asc' | 'desc';
 }
 
 export interface UserRes extends User {

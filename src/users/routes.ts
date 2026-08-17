@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { createUser, getUser, getUsers, updateUser, deleteUser ,patchUser } from "./contollers.ts";
+import { verifyToken } from "../auth/middleware.ts";
 
 const router = Router();
 

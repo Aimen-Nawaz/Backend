@@ -15,4 +15,6 @@ export type QueryParam = {
   orderby?: string;
   order?: "ASC" | "DESC";
   category?: string;
+  limit?: number;
+  skip?: number;
 };

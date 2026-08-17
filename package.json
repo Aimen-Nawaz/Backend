@@ -6,7 +6,12 @@
   "scripts": {
     "start": "node --experimental-strip-types src/app.ts",
     "dev": "node --watch --experimental-strip-types src/app.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prisma-init":"prisma init --datasource-provider postgresql --output ../generated/prisma",
+    "db-pull":"prisma db pull",
+    "db-push":"prisma db push",
+    "migrate:dev":"prisma migrate dev",
+    "generate":"prisma generate"
   },
   "keywords": [],
   "author": "",
@@ -20,21 +25,28 @@
   },
   "type": "module",
   "dependencies": {
+    "@prisma/adapter-pg": "^7.9.1",
+    "@prisma/client": "^7.9.1",
     "Backend": "link:",
     "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
     "multer": "^2.2.0",
     "pg": "^8.22.0"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/multer": "^2.2.0",
-    "@types/node": "^26.1.0",
+    "@types/node": "^26.1.1",
     "@types/pg": "^8.20.0",
+    "prisma": "^7.9.1",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
   }

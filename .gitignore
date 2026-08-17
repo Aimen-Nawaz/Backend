@@ -2,3 +2,7 @@
 /.env*
 /uploads
 uploads/
+/generated/prisma
+.agents
+.claude
+.windsurf

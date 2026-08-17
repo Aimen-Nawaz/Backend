@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model products {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String   @db.VarChar(255)
+  price       Decimal  @db.Decimal(10, 2)
+  excerpt     String
+  description String
+  rating      Decimal  @db.Decimal(5, 1)
+  category    String   @db.VarChar(100)
+  flavours    String[]
+  sizes       String[]
+  image       String?
+}
+
+model users {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name     String @db.VarChar(100)
+  email    String @unique @db.VarChar(255)
+  password String @db.VarChar(255)
+}

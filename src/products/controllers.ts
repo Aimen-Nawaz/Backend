@@ -4,11 +4,14 @@ import { fetchProducts, fetchProduct, addProduct, deleteProduct, patchProduct as
 export const getProducts = async (req: Request, res: Response) => {
   try {
     console.log("Fetching cakes...");
-    const cakes = await fetchProducts(req.query);
+    const response = await fetchProducts(req.query);
 
     res.status(200).json({
       message: "Cakes fetched successfully",
-      data: cakes
+      data: response.products,
+      limit: req.query.limit,
+      skip: req.query.skip,
+      total: response.total
     });
   } catch (error) {
     console.error("Error fetching cakes:", error);
@@ -28,7 +31,7 @@ export const getProduct = async (req: Request, res: Response) => {
       });
     }
 
-    res.status(200).json(cake);
+    res.status(200).json({ message: "product fetch succesfully", data: cake });
   } catch (error) {
     console.error("Error fetching cake:", error);
     res.status(500).json(error);
@@ -82,8 +85,16 @@ export const removeProduct = async (req: Request, res: Response) => {
 export const patchProduct = async (req: Request, res: Response) => {
   try {
     const { id } = req.params as { id: string };
+    const file = req.file;
+    const path = file?.path ? file.path.replace(/\\/g, '/') : undefined;
+    const body = req.body ?? {};
+    const updates = path ? { ...body, image: path } : body;
 
-    const cake = await patchProductRepo(id, req.body);
+    if (!Object.keys(updates).length) {
+      return res.status(400).json({ message: "Request body is required for patching a product." });
+    }
+
+    const cake = await patchProductRepo(id, updates);
 
     if (!cake) {
       return res.status(404).json({

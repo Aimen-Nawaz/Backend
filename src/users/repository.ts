@@ -1,15 +1,18 @@
 import type { UUID } from "node:crypto"
-import pool from "../db/db.ts"
-import type { QueryParam, User, UserRes } from "./schema.ts"
+import type { QueryParam, User } from "./schema.ts"
+import { prisma } from "../../lib/prisma.ts"
 
 
 
 
 export const fetchUsers = async (queryParam: QueryParam) => {
-    const query = `SELECT id, name, email FROM users ORDER BY name ${queryParam.orderby ?? 'ASC'}`
     try {
-        const result = await pool.query<UserRes>(query)
-        return result.rows
+        const result = await prisma.users.findMany({
+            omit: { password: true },
+            orderBy: { name: queryParam.orderby || 'asc' }
+
+        });
+        return result;
     }
     catch (e: any) {
         console.log("error fetching Users", e)
@@ -17,11 +20,16 @@ export const fetchUsers = async (queryParam: QueryParam) => {
     }
 }
 export const addUser = async (body: User, queryParam?: QueryParam) => {
-    const query = `INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING id, name, email`
-    const values = [body.name, body.email, body.password]
+
     try {
-        const result = await pool.query<User>(query, values)
-        return result.rows[0]
+        const result = await prisma.users.create({
+            data: {
+                name: body.name,
+                email: body.email,
+                password: body.password,
+            },
+        })
+        return result
     }
     catch (e: any) {
         console.log("error adding user", e)
@@ -29,10 +37,16 @@ export const addUser = async (body: User, queryParam?: QueryParam) => {
     }
 }
 export const fetchUser = async (id: string) => {
-    const query = `SELECT id, name, email FROM users WHERE id = $1`
+
     try {
-        const result = await pool.query<UserRes>(query, [id])
-        return result.rows[0]
+        const result = await prisma.users.findUnique
+            ({
+                where: {
+                    id: id,
+                },
+                omit: { password: true }
+            })
+        return result
     }
     catch (e: any) {
         console.log("error fetching Users", e)
@@ -40,28 +54,31 @@ export const fetchUser = async (id: string) => {
     }
 }
 export const fetchUserByEmail = async (email: string) => {
-    const query = `
-        SELECT *
-        FROM users
-        WHERE email = $1
-    `;
 
-    const result = await pool.query<UserRes>(query, [email]);
 
-    return result.rows[0];
+    const result = await prisma.users.findUnique({
+        where: {
+            email: email,
+        },
+    })
+
+    return result;
 };
-export const updateUser = async (id: string, data: User) => {
-    const query = `UPDATE users
-    SET name = $1,
-    email = $2
-    WHERE id = $3
-    RETURNING id, name, email`
+export const updateUser = async (id: string, data: Omit<User, "password">) => {
 
-    const values = [data.name, data.email, id]
+
 
     try {
-        const result = await pool.query<UserRes>(query, values)
-        return result.rows[0]
+        const result = await prisma.users.update({
+            where: {
+                id: id
+            },
+            data: data,
+            omit: {
+                password: true
+            }
+        })
+        return result
     }
     catch (e: any) {
         console.log("error updating user", e)
@@ -70,14 +87,14 @@ export const updateUser = async (id: string, data: User) => {
 }
 
 export const deleteUser = async (id: UUID) => {
-    const query = `
-    DELETE FROM users
-    WHERE id = $1
-    RETURNING id, name, email`;
 
     try {
-        const result = await pool.query(query, [id]);
-        return result.rows[0]
+        const result = await prisma.users.delete({
+            where: {
+                id: id
+            }
+        })
+        return result
     } catch (e: any) {
         console.log("error deleting user", e);
         throw new Error(e);
@@ -85,26 +102,20 @@ export const deleteUser = async (id: UUID) => {
 };
 
 export const patchUser = async (id: UUID, data: Partial<User>) => {
-    const query = `
-    UPDATE users
-    SET
-      name = COALESCE($1, name),
-      email = COALESCE($2, email),
-      password = COALESCE($3, password)
-    WHERE id = $4
-    RETURNING id, name, email;
-  `;
 
-    const values = [
-        data.name ?? null,
-        data.email ?? null,
-        data.password ?? null,
-        id,
-    ];
+
 
     try {
-        const result = await pool.query<User>(query, values);
-        return result.rows[0];
+        const result = await prisma.users.update({
+            where: {
+                id: id
+            },
+            data: data,
+            omit: {
+                password: true
+            }
+        })
+        return result
     } catch (e: any) {
         console.log("error patching user", e);
         throw new Error(e);

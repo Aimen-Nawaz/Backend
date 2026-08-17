@@ -4,6 +4,7 @@ import { fileURLToPath } from "url";
 import { dirname } from "path";
 import dotenv from 'dotenv';
 import cors from 'cors'
+import cookieParser from "cookie-parser";
 import pool from "./db/db.ts";
 import { init } from "./db/init.ts";
 
@@ -18,12 +19,14 @@ const __dirname = dirname(__filename);
 const app: Express = express();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
-
+app.use(cookieParser())
 //cors middleware
 app.use(cors(
   {
-    origin:'*',
+    origin: '*',
+    credentials: true
   }
 ))
 
@@ -47,9 +50,9 @@ app.get("/", (req: Request, res: Response, next: Function) => {
   res.send("Hello, World! This is a simple Express server.");
 });
 
-app.use('/auth', authRouter);
-app.use('/users', userRouter);
-app.use('/products', productRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/users', userRouter);
+app.use('/api/products', productRouter);
 
 const port = process.env.PORT;
 

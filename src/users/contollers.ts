@@ -1,5 +1,5 @@
 import { type Request, type Response } from "express";
-import { addUser, fetchUser, fetchUsers, updateUser as updateUserRepo, deleteUser as deleteUserRepo, patchUser as patchUserRepo  } from "./repository.ts";
+import { addUser, fetchUser, fetchUsers, updateUser as updateUserRepo, deleteUser as deleteUserRepo, patchUser as patchUserRepo } from "./repository.ts";
 import type { UUID } from "node:crypto";
 
 
@@ -8,10 +8,10 @@ export const getUsers = async (req: Request, res: Response) => {
     try {
         const { orderby } = req.query
         // normalize and validate query param to match repository type
-        let order: "ASC" | "DESC" | undefined = undefined
+        let order: "asc" | "desc" | undefined = undefined
         if (typeof orderby === "string") {
-            const up = orderby.toUpperCase()
-            if (up === "ASC" || up === "DESC") order = up as "ASC" | "DESC"
+            const low = orderby.toLocaleLowerCase()
+            if (low === "asc" || low === "desc") order = low as "asc" | "desc"
         }
         const users = await fetchUsers({ orderby: order })
         res.status(200).json({ message: "Fetch all users Succesfully", data: users })
@@ -25,6 +25,9 @@ export const getUser = async (req: Request, res: Response) => {
         const { id } = req.params
         console.log("id", id)
         const user = await fetchUser(id as string)
+        if (!user) {
+            return res.status(404).json({ message: "user does not exist" })
+        }
         res.status(200).json({ message: "User Data Fetch", data: user })
     } catch (e: any) {
         console.error("error fetcing user", e)
@@ -57,6 +60,10 @@ export const updateUser = async (req: Request, res: Response) => {
         console.log("BODY:", req.body);
 
         const user = await updateUserRepo(id as string, req.body);
+
+        if (!user) {
+            return res.status(404).json({ message: "user does not exist" })
+        }
 
         console.log("UPDATED USER:", user);
 
@@ -101,24 +108,24 @@ export const deleteUser = async (req: Request, res: Response) => {
 
 
 export const patchUser = async (req: Request, res: Response) => {
-  try {
-    const { id } = req.params;
+    try {
+        const { id } = req.params;
 
-    const user = await patchUserRepo(id as UUID, req.body);
+        const user = await patchUserRepo(id as UUID, req.body);
 
-    if (!user) {
-      return res.status(404).json({
-        message: "User not found",
-      });
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        res.status(200).json({
+            message: "User updated successfully",
+            data: user,
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "Internal Server Error",
+        });
     }
-
-    res.status(200).json({
-      message: "User updated successfully",
-      data: user,
-    });
-  } catch (error) {
-    res.status(500).json({
-      message: "Internal Server Error",
-    });
-  }
 };
