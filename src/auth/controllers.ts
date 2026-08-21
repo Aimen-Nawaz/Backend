@@ -1,13 +1,11 @@
 import type { Request, Response } from "express";
-import { addUser, fetchUserByEmail, patchUser } from "../users/repository.ts";
+import { addUser, fetchUser, fetchUserByEmail, patchUser } from "../users/repository.ts";
 import bcrypt from "bcrypt";
-import type { User } from "../users/schema.ts";
+
 import { generateToken } from "../../lib/utils/jwt.ts";
-import type { CustomRequest } from "./middleware.ts";
-import type { UserPayload } from "./schema.ts";
-import { access } from "node:fs";
-import { error } from "node:console";
+;
 import type { UUID } from "node:crypto";
+import type { CustomRequest } from "./middleware.ts";
 
 export const register = async (req: Request, res: Response) => {
     try {
@@ -95,6 +93,37 @@ export const login = async (req: Request, res: Response) => {
         });
     }
 };
+
+export const me = async (
+    req: CustomRequest,
+    res: Response
+) => {
+    try {
+        const user = req.user
+        if (!user) {
+            return res.status(401).json({ message: "Not Authenitcated. Login again and try." })
+        }
+        const userId =
+            user && typeof user !== "string"
+                ? (user as { userId: string }).userId
+                : undefined;
+
+        if (!userId) {
+            return res.status(401).json({ message: "Invalid user. Login again and try" })
+        }
+
+        const userInfo = await  fetchUser(userId as UUID)
+
+        return res.status(200).json({
+            message: "User info fetch successfully",
+            data: userInfo
+        })
+    }
+    catch (e) {
+        console.error("Error Fetching user info", e)
+        return res.json(500).json({ message: "Error fetching user info", Error: e })
+    }
+}
 
 export const verifyEmail = async (req: Request, res: Response) => {
     try {

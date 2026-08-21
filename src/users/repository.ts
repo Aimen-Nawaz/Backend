@@ -9,7 +9,8 @@ export const fetchUsers = async (queryParam: QueryParam) => {
     try {
         const result = await prisma.users.findMany({
             omit: { password: true },
-            orderBy: { name: queryParam.orderby || 'asc' }
+            orderBy: { name: queryParam.orderby || 'asc' },
+            include: { wishlist: true }
 
         });
         return result;
@@ -44,7 +45,21 @@ export const fetchUser = async (id: string) => {
                 where: {
                     id: id,
                 },
-                omit: { password: true }
+                omit: { password: true },
+                include: {
+                    // wishlist: true
+                    wishlist: {
+                        include: {
+                            product: {
+                                select:{
+                                    name:true,
+                                    id:true,
+                                    price:true,
+                                }
+                            }
+                        }
+                    }
+                }
             })
         return result
     }

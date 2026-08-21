@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import type { JwtPayload } from "jsonwebtoken";
 
 export interface CustomRequest extends Request {
-    user?: string | JwtPayload
+    user?:  JwtPayload| string
 }
 
 export const verifyToken: RequestHandler = (

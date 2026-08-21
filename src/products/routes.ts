@@ -20,6 +20,6 @@ const handleMultipart = (req: any, res: any, next: any) => {
 };
 
 router.patch("/:id", handleMultipart, patchProduct);
-router.delete("/:id", verifyToken, removeProduct);
+router.delete("/:id", removeProduct);
 
 export default router;

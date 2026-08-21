@@ -11,6 +11,7 @@ import { init } from "./db/init.ts";
 import authRouter from './auth/routes.ts'
 import userRouter from './users/routes.ts'
 import productRouter from './products/routes.ts'
+import wishListRouter from './whishlist/routes.ts'
 
 dotenv.config()
 //acces static files
@@ -25,7 +26,7 @@ app.use(cookieParser())
 //cors middleware
 app.use(cors(
   {
-    origin: '*',
+    origin:"http://localhost:3000",
     credentials: true
   }
 ))
@@ -53,6 +54,7 @@ app.get("/", (req: Request, res: Response, next: Function) => {
 app.use('/api/auth', authRouter);
 app.use('/api/users', userRouter);
 app.use('/api/products', productRouter);
+app.use('/api/wishlist', wishListRouter)
 
 const port = process.env.PORT;
 

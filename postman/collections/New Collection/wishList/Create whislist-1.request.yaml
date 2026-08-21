@@ -1,0 +1,12 @@
+$kind: http-request
+name: Create whislist
+url: http://localhost:8000/api/wishlist
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"productId\": \"1d9b9d7c-7464-409c-bb01-d990c66d5f84\"\r
+
+    }"
+order: 1946063102729473

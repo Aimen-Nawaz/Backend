@@ -1,0 +1,12 @@
+$kind: http-request
+name: GET Wishlist
+url: http://localhost:8000/api/wishlist/
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"productId\":\"d95c2720-4ecc-40a3-89df-a847a86c540e\"\r
+
+    }"
+order: 1787056412388

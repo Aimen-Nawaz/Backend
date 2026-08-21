@@ -8,21 +8,34 @@ datasource db {
 }
 
 model products {
-  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name        String   @db.VarChar(255)
-  price       Decimal  @db.Decimal(10, 2)
+  id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String     @db.VarChar(255)
+  price       Decimal    @db.Decimal(10, 2)
   excerpt     String
   description String
-  rating      Decimal  @db.Decimal(5, 1)
-  category    String   @db.VarChar(100)
+  rating      Decimal    @db.Decimal(5, 1)
+  category    String     @db.VarChar(100)
   flavours    String[]
   sizes       String[]
   image       String?
+  wishlist    wishlist[]
 }
 
 model users {
-  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name     String @db.VarChar(100)
-  email    String @unique @db.VarChar(255)
-  password String @db.VarChar(255)
+  id       String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name     String     @db.VarChar(100)
+  email    String     @unique @db.VarChar(255)
+  password String     @db.VarChar(255)
+  wishlist wishlist[]
+}
+
+model wishlist {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @db.Uuid
+  productId String   @db.Uuid
+  createdAt DateTime @default(now())
+  product   products @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      users    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
 }
